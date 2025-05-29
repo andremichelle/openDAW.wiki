@@ -74,6 +74,20 @@ Where:
 
 The inverse function is essential for locating original input positions within the grooved time domain. This is particularly useful when searching for events or quantized steps in a grooved grid. For example, when mapping a real-time position to the closest semiquaver in a drumcomputer, the input time must first be transformed back into the uniform domain using the inverse function. Once located, the forward groove can be applied again for final rendering or playback. The guarantee that the function is monotonically ascending ensures that each grooved value maps to one and only one input value — making real-time quantization and lookup reliable and deterministic.
 
+**Pseudo Code: Drumcomputer Sequencing**
+
+```pseudo
+// a, b: current render block in musical time
+// groove: provides forward() and inverse() functions
+
+a', b' = groove.inverse(a), groove.inverse(b)
+
+// Step through all semiquaver triggers within the seek window
+for each x' in [a', b'] with step 1/16:
+    x = groove.forward(x')
+    process_trigger_at(x)
+```
+
 ---
 
 ## 6. Why Monotonicity Matters
