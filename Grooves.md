@@ -24,7 +24,9 @@ The diagram below demonstrates how a groove function with strength \(s = 0.5\) a
 
 ---
 
-## 3. Groove Function Definition
+## 3. Groove Example Function Definition
+
+![desmos-graph](https://github.com/user-attachments/assets/65923418-4488-44fd-8317-b3719e3866e1)(https://www.desmos.com/calculator/u2jspkinut)
 
 Let x in [0, 1] represent the normalized position within a pattern cycle (e.g., 8th notes), and let s be the strength of the groove.
 
