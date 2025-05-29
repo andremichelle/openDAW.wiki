@@ -21,7 +21,7 @@ The diagram below demonstrates how a groove function with strength \(s = 0.5\) a
 
 ![groove_sequencer_diagram](https://github.com/user-attachments/assets/df855f17-9aa8-481d-82f4-d16f4b379a76)
 
-**Figure: Function Plot
+**Figure: Function Plot**
 
 ![desmos-graph](https://github.com/user-attachments/assets/65923418-4488-44fd-8317-b3719e3866e1)(https://www.desmos.com/calculator/u2jspkinut)
 
