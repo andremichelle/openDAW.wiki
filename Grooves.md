@@ -80,22 +80,7 @@ for each x' in [a', b'] with step 1/16:
 
 ---
 
-## 6. Why Monotonicity Matters
-
-Monotonic ascending functions are bijective on \([0,1]\) — they map inputs to outputs in a one-to-one fashion. This ensures:
-
-- The existence of an **inverse function**
-- Predictable, continuous deformation
-- No overlapping or backward movement in time
-
-This allows openDAW to support both:
-
-- Forward mapping (for rendering and playback)
-- Inverse mapping (for quantization and selection)
-
----
-
-## 7. Chaining Groove Functions
+## 6. Chaining Groove Functions
 
 Grooves can be chained to create more complex timing patterns. This is achieved by composing multiple monotonic groove functions. For example, if two groove functions \(A(x)\) and \(B(x)\) are applied in sequence, the result is:
 
@@ -113,7 +98,7 @@ Since each function in the chain is strictly monotonic, the composition remains 
 
 ---
 
-## 8. Typescript Implementation in openDAW
+## 7. Typescript Implementation in openDAW
 
 ```ts
 // Definitions
@@ -160,7 +145,7 @@ const groove: GroovePattern = new GroovePattern({
 
 ---
 
-## 9. Conclusion
+## 8. Conclusion
 
 By abstracting groove into a mathematical function with an inverse, we decouple it from fixed patterns and bring precision to groove-based timing. The approach is extensible, real-time capable, and composable with standard tooling like TypeScript. It forms a core building block for expressive sequencing in openDAW.
 
