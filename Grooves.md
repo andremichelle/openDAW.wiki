@@ -59,16 +59,14 @@ Where:
 
 ## 4. Applications
 
-- **Flexible Sequencing**: Any position in time can be grooved, not just quantized grid steps.
-- **Inverse Mapping**: Critical for real-time tools, e.g., snapping user clicks or note positions.
-- **Visualization**: UI elements can show warped or unwarped note positions depending on view context.
-- **Extended Feel**: Using non-linear mappings or custom hand-tuned functions allows deep groove shaping.
+- **Flexible Sequencing**: Any position in time can be translated into groove time, not just quantized grid steps.
+- **Complex Grooves**: Any strictly monotonic function can be used as a groove.
 
 ---
 
 ## 5. Purpose of the Inverse Function
 
-The inverse function is essential for locating original input positions within the grooved time domain. This is particularly useful when searching for events or quantized steps in a grooved grid. For example, when mapping a real-time position to the closest semiquaver in a drumcomputer, the input time must first be transformed back into the uniform domain using the inverse function. Once located, the forward groove can be applied again for final rendering or playback. The guarantee that the function is monotonically ascending ensures that each grooved value maps to one and only one input value — making real-time quantization and lookup reliable and deterministic.
+The inverse function transforms the seek window from grooved to uniform time. It guarantees that all located events map back into the original window in the correct order.
 
 **Pseudo Code: Drumcomputer Sequencing**
 
