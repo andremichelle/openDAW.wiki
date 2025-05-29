@@ -70,8 +70,6 @@ The inverse function is essential for locating original input positions within t
 
 ```pseudo
 // a, b: current render block in musical time
-// groove: provides forward() and inverse() functions
-
 a', b' = groove.inverse(a), groove.inverse(b)
 
 // Step through all semiquaver triggers within the seek window
