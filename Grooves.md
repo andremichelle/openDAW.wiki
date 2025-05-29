@@ -45,11 +45,11 @@ The inverse is computed by changing the sign of `s`
 To repeat the pattern across the timeline:
 
 ```math
-y = \frac{f(Fx - \lfloor Fx \rfloor) + \lfloor Fx \rfloor}{F}
+y = \frac{f(\omega x - \lfloor \omega x \rfloor) + \lfloor \omega x \rfloor}{\omega}
 ```
 
 Where:
-- \(F\) is the pattern frequency (e.g., 2 for 8th notes)
+- ω is the pattern frequency (e.g., 2 for 8th notes)
 
 ---
 
