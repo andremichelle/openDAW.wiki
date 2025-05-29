@@ -11,6 +11,10 @@ Classic groove implementations shift fixed rhythmic positions to achieve a more 
 
 Any strictly increasing function on a normalized interval \([0, 1]\) can serve as a groove function, as such functions are inherently monotonic and invertible.
 
+**Why Monotonicity Matters:**
+- The order of events remains untouched
+- Predictable, continuous deformation
+
 ---
 
 ## 2. Groove Example: Semiquaver Distortion
