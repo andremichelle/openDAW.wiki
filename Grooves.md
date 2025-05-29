@@ -36,15 +36,7 @@ f(x, s) =
 \quad \text{for } 0 \le x \le 1
 ```
 
-The inverse function \(f^{-1}(y, s)\) is defined to reverse the transformation:
-
-```math
-f^{-1}(y, s) =
-\begin{cases}
-\frac{y}{1 + s - s y}, & s < 0 \\
-\frac{s y - y}{s y - y + 1}, & s \geq 0
-\end{cases}
-```
+The inverse is computed by changing the sign of `s`
 
 ---
 
