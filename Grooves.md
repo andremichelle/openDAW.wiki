@@ -160,3 +160,7 @@ const groove: GroovePattern = new GroovePattern({
 ## 10. Conclusion
 
 By abstracting groove into a mathematical function with an inverse, we decouple it from fixed patterns and bring precision to groove-based timing. The approach is extensible, real-time capable, and composable with standard tooling like TypeScript. It forms a core building block for expressive sequencing in openDAW.
+
+---
+
+*André Michelle – May 29, 2025*
