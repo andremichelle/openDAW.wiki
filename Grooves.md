@@ -110,6 +110,52 @@ Since each function in the chain is strictly monotonic, the composition remains 
 
 ---
 
-## 9. Conclusion
+## 9. Typescript Implementation in openDAW
+
+```ts
+// Definitions
+export interface GrooveFunction extends Bijective<unitValue, unitValue> {}
+
+export interface GroovePatternFunction extends GrooveFunction {
+    duration(): ppqn
+}
+
+export interface Groove {
+    warp(position: ppqn): ppqn
+    unwarp(position: ppqn): ppqn
+}
+
+export class GroovePattern implements Groove {
+    readonly #func: GroovePatternFunction
+
+    constructor(func: GroovePatternFunction) {this.#func = func}
+
+    warp(position: ppqn): ppqn {return this.#transform(true, position)}
+    unwarp(position: ppqn): ppqn {return this.#transform(false, position)}
+
+    #transform(forward: boolean, position: ppqn): ppqn {
+        const groove = this.#func
+        const duration = groove.duration()
+        const start = quantizeFloor(position, duration)
+        const normalized = (position - start) / duration
+        const transformed = forward ? groove.fx(normalized) : groove.fy(normalized)
+        return start + transformed * duration
+    }
+}
+```
+```ts
+// Example Implementation
+const meCurve = (x: number, s: number) => s < 0.0 ? (s * x + x) / (s * x + 1.0) : x / (s * x - s + 1.0)
+const s = 0.5 // creates a light shuffle
+const groove: GroovePattern = new GroovePattern({
+    duration: (): ppqn => PPQN.SemiQuaver * 2,
+    fx: x => meCurve(x, s),
+    fy: y => meCurve(y, -s)
+} satisfies GroovePatternFunction)
+```
+
+---
+
+## 10. Conclusion
 
 By abstracting groove into a mathematical function with an inverse, we decouple it from fixed patterns and bring precision to groove-based timing. The approach is extensible, real-time capable, and composable with standard tooling like TypeScript. It forms a core building block for expressive sequencing in openDAW.
