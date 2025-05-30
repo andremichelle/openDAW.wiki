@@ -123,7 +123,7 @@ export class GroovePattern implements Groove {
 ```
 ```ts
 // Example Implementation
-// Möbius-Ease Curve: https://www.desmos.com/calculator/xivrmjqutt
+// Möbius-Ease Curve: https://www.desmos.com/calculator/u2jspkinut
 const meCurve = (x: number, s: number) => s < 0.0 ? (s * x + x) / (s * x + 1.0) : x / (s * x - s + 1.0)
 const s = 0.5 // creates a light shuffle
 const groove: GroovePattern = new GroovePattern({
