@@ -7,13 +7,26 @@ We introduce a generalized model for groove manipulation in DAWs based on a time
 
 ## 1. Introduction
 
-Classic groove implementations shift fixed rhythmic positions to achieve a more "human" or musical feel. However, they typically lack an efficient method for locating grooved events in time. With traditional systems, one would begin searching for events from the start of each groove cycle, which is inefficient. By introducing an inverse function, we can directly compute the exact seek window for any given input, enabling accurate event lookup and quantization.
+Classic groove implementations shift fixed rhythmic positions to achieve a more "human" or musical feel. However, they typically lack an efficient method for locating grooved events in time. With traditional systems, one would begin searching for events from the start of each groove cycle, which is inefficient. By introducing an inverse function, we can directly compute the exact seek window for any given input, enabling accurate event lookup and quantization. It also guarantees that all located events map back into the original window in the correct order.
 
-Any strictly increasing function on a normalized interval \([0, 1]\) can serve as a groove function, as such functions are inherently monotonic and invertible.
+Any strictly increasing function on a normalized interval \([0, 1]\) can serve as a groove function, as such functions are inherently monotonic and invertible. 
 
 **Why Monotonicity Matters:**
 - The order of events remains untouched
 - Predictable, continuous deformation
+- Allows distorting arbitrary event positions
+
+**Pseudo Code**
+
+```pseudo
+// a, b: current render block in musical time
+a', b' = groove.inverse(a), groove.inverse(b)
+
+// Step through all semiquaver triggers within the seek window
+for each x' in [a', b'] with step 1/16:
+    x = groove.forward(x')
+    process_trigger_at(x)
+```
 
 ---
 
@@ -57,32 +70,7 @@ Where:
 
 ---
 
-## 4. Applications
-
-- **Flexible Sequencing**: Any position in time can be translated into groove time, not just quantized grid steps.
-- **Complex Grooves**: Any strictly monotonic function can be used as a groove.
-
----
-
-## 5. Purpose of the Inverse Function
-
-The inverse function transforms the seek window from grooved to uniform time. It guarantees that all located events map back into the original window in the correct order.
-
-**Pseudo Code: Drumcomputer Sequencing**
-
-```pseudo
-// a, b: current render block in musical time
-a', b' = groove.inverse(a), groove.inverse(b)
-
-// Step through all semiquaver triggers within the seek window
-for each x' in [a', b'] with step 1/16:
-    x = groove.forward(x')
-    process_trigger_at(x)
-```
-
----
-
-## 6. Chaining Groove Functions
+## 4. Chaining Groove Functions
 
 Grooves can be chained to create more complex timing patterns. This is achieved by composing multiple monotonic groove functions. For example, if two groove functions \(A(x)\) and \(B(x)\) are applied in sequence, the result is:
 
@@ -100,7 +88,7 @@ Since each function in the chain is strictly monotonic, the composition remains 
 
 ---
 
-## 7. Typescript Implementation in openDAW
+## 5. Typescript Implementation in openDAW
 
 ```ts
 // Definitions
@@ -147,7 +135,7 @@ const groove: GroovePattern = new GroovePattern({
 
 ---
 
-## 8. Conclusion
+## 6. Conclusion
 
 By abstracting groove into a mathematical function with an inverse, we decouple it from fixed patterns and bring precision to groove-based timing. The approach is extensible, real-time capable, and composable with standard tooling like TypeScript. It forms a core building block for expressive sequencing in openDAW.
 
