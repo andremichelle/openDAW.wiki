@@ -3,6 +3,12 @@
 ## Abstract
 We introduce a generalized model for groove manipulation in DAWs based on a time-warping function that transforms rhythmic positions using monotonic curves. This model also enables pattern-based feel variations such as shuffle and swing, and works for arbitrary input positions, not limited to grid-bound steps. The method is lightweight and precisely implemented in openDAW using TypeScript.
 
+### Audio Files
+
+* [No Groove (Identity)](https://github.com/andremichelle/openDAW/blob/main/wiki/no-groove.mp3)
+* [Shuffle Groove (Möbius function, eighth Note long)](https://github.com/andremichelle/openDAW/blob/main/wiki/shuffle-groove.mp3)
+* [Accelerate Groove (Möbius function, 4 bars long)](https://github.com/andremichelle/openDAW/blob/main/wiki/accelerate-groove.mp3)
+
 ---
 
 ## 1. Introduction
