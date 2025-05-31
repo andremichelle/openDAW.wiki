@@ -72,7 +72,7 @@ y = \frac{f(\omega x - \lfloor \omega x \rfloor) + \lfloor \omega x \rfloor}{\om
 ```
 
 Where:
-- ω is the pattern frequency (e.g., 2 for 8th notes)
+- ω is the pattern frequency
 
 ---
 
@@ -98,6 +98,13 @@ Since each function in the chain is strictly monotonic, the composition remains 
 
 ```ts
 // Definitions
+export const quantizeFloor = (value: number, interval: number): number => Math.floor(value / interval) * interval
+
+export interface Bijective<X, Y> {
+    fx: (x: X) => Y
+    fy: (y: Y) => X
+}
+
 export interface GrooveFunction extends Bijective<unitValue, unitValue> {}
 
 export interface GroovePatternFunction extends GrooveFunction {
