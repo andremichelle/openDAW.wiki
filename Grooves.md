@@ -1,15 +1,15 @@
-# Groove Mapping via Monotonic Time Distortion in openDAW
+# Groove Mapping via Time Distortion in openDAW
 
 ## Abstract
-We introduce a generalized model for groove manipulation in DAWs based on a time-warping function that transforms normalized rhythmic positions using monotonic curves. This model enables pattern-based feel variations such as shuffle and swing, and works for arbitrary input positions, not limited to grid-bound steps, as long as there is a strictly monotone inverse function. The method is lightweight and precisely implemented in openDAW using TypeScript.
+We introduce a generalized model for groove manipulation in DAWs based on a time-warping function that transforms rhythmic positions using monotonic curves. This model also enables pattern-based feel variations such as shuffle and swing, and works for arbitrary input positions, not limited to grid-bound steps. The method is lightweight and precisely implemented in openDAW using TypeScript.
 
 ---
 
 ## 1. Introduction
 
-Classic groove implementations shift fixed rhythmic positions to achieve a more "human" or musical feel. However, they typically lack an efficient method for locating grooved events in time. With traditional systems, one would begin searching for events from the start of each groove cycle, which is inefficient. By introducing an inverse function, we can directly compute the exact seek window for any given input, enabling accurate event lookup and quantization. It also guarantees that all located events map back into the original window in the correct order.
+Classic groove implementations shift fixed rhythmic positions to achieve a more "human" or musical feel. However, they typically lack an efficient method for locating grooved events in time. With traditional systems, one would begin searching for events from the start of each groove cycle, which is inefficient. By introducing an inverse function, we can directly compute the exact seek window for any given time range, enabling accurate event lookup and quantization. It also guarantees that all located events map back into the original search window in the correct order.
 
-Any strictly increasing function on a normalized interval \([0, 1]\) can serve as a groove function, as such functions are inherently monotonic and invertible. 
+Any strictly monotonically increasing function can serve as a groove function, as such functions are inherently unambiguously invertible. 
 
 **Why Monotonicity Matters:**
 - The order of events remains untouched
@@ -22,7 +22,7 @@ Any strictly increasing function on a normalized interval \([0, 1]\) can serve a
 // a, b: current render block in musical time
 a', b' = groove.inverse(a), groove.inverse(b)
 
-// Step through all semiquaver triggers within the seek window
+// Step through all semiquaver (16th note) triggers within the seek window
 for each x' in [a', b'] with step 1/16:
     x = groove.forward(x')
     process_trigger_at(x)
@@ -48,12 +48,12 @@ Let x in [0, 1] represent the normalized position within a pattern cycle (e.g., 
 f(x, s) =
 \begin{cases}
 \frac{sx + x}{sx + 1}, & s < 0 \\
-\frac{x}{sx - s + 1}, & s \geq 0
+\frac{x}{sx - s + 1}, & s > 0
 \end{cases}
 \quad \text{for } 0 \le x \le 1
 ```
 
-The inverse is computed by changing the sign of `s`
+The inverse function is obtained by negating the strength parameter `s`.
 
 ---
 
@@ -70,7 +70,7 @@ Where:
 
 ---
 
-## 4. Chaining Groove Functions
+## 4. Chaining Grooves
 
 Grooves can be chained to create more complex timing patterns. This is achieved by composing multiple monotonic groove functions. For example, if two groove functions \(A(x)\) and \(B(x)\) are applied in sequence, the result is:
 
@@ -153,7 +153,7 @@ const groove: GroovePattern = new GroovePattern({
 
 ## 6. Conclusion
 
-By abstracting groove into a mathematical function with an inverse, we decouple it from fixed patterns and bring precision to groove-based timing. The approach is extensible, real-time capable, and composable with standard tooling like TypeScript. It forms a core building block for expressive sequencing in openDAW.
+By abstracting groove into a mathematical function with an inverse, we decouple it from fixed patterns and bring precision to groove-based timing. The approach is extensible, suitable for real-time usage.
 
 ---
 
