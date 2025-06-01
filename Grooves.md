@@ -46,6 +46,8 @@ The diagram below demonstrates how a groove function with strength \(s = 0.5\) a
 
 **Figure: Function Plot**
 
+This function was initially invented in October 2010 to accomplish phase modulation, but works here fine too. [Original Blog Post](https://web.archive.org/web/20220706223140/http://blog.andre-michelle.com/2010/phase-modulation/)
+
 ![desmos-graph](https://github.com/user-attachments/assets/65923418-4488-44fd-8317-b3719e3866e1)(https://www.desmos.com/calculator/u2jspkinut)
 
 Let x in [0, 1] represent the normalized position within a pattern cycle (e.g., 8th notes), and let s be the strength of the groove.
