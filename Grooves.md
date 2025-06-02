@@ -38,9 +38,9 @@ for each x' in [a', b'] with step 1/16:
 
 ## 2. Groove Example: Semiquaver Distortion
 
-The diagram below demonstrates how a groove function with strength \(s = 0.5\) alters semiquaver (16th note) timing. Every second semiquaver is shifted forward in time, creating a shuffle-like feel. The original time positions are marked in gray at integer fractions \(x/16\), while the grooved positions are shown in black.
+The diagram below demonstrates how a groove function alters semiquaver (16th note) timing. Every second semiquaver is shifted forward in time, creating a shuffle-like feel. The original time positions are marked in gray at integer fractions \(x/16\), while the grooved positions are shown in black.
 
-**Figure: Groove Effect on Semiquaver Grid (\(s = 0.5\))**
+**Figure: Groove Effect on Semiquaver Grid**
 
 ![groove_sequencer_diagram](https://github.com/user-attachments/assets/df855f17-9aa8-481d-82f4-d16f4b379a76)
 
@@ -50,7 +50,7 @@ This function was initially developed in [October 2010](https://web.archive.org/
 
 ![desmos-graph](https://github.com/user-attachments/assets/b15e5035-49d1-4192-a08d-e306c1ad8e3d)(https://www.desmos.com/calculator/ht8cytaxsz)
 
-Let x in [0, 1] represent the normalized position within a pattern cycle (e.g., 8th notes), and let s be the strength of the groove.
+Let x in [0, 1] represent the normalized position within a pattern cycle (e.g., 8th notes), and let h be the strength of the groove.
 
 ```math
 f(x, h) = \frac{x \cdot h}{(2h - 1)(x - 1) + h}
