@@ -46,22 +46,17 @@ The diagram below demonstrates how a groove function with strength \(s = 0.5\) a
 
 **Figure: Function Plot**
 
-This function was initially developed in [October 2010](https://web.archive.org/web/20220706223140/http://blog.andre-michelle.com/2010/phase-modulation/) to accomplish phase modulation, but works here fine too.
+This function was initially developed in [October 2010](https://web.archive.org/web/20220706223140/http://blog.andre-michelle.com/2010/phase-modulation/) to accomplish phase modulation, but works here fine too. It has been simplified now and accepts a more controllable parameter `h`, which is the value at `x=1/2`.
 
-![desmos-graph](https://github.com/user-attachments/assets/65923418-4488-44fd-8317-b3719e3866e1)(https://www.desmos.com/calculator/u2jspkinut)
+![desmos-graph](https://github.com/user-attachments/assets/b15e5035-49d1-4192-a08d-e306c1ad8e3d)(https://www.desmos.com/calculator/ht8cytaxsz)
 
 Let x in [0, 1] represent the normalized position within a pattern cycle (e.g., 8th notes), and let s be the strength of the groove.
 
 ```math
-f(x, s) =
-\begin{cases}
-\frac{sx + x}{sx + 1}, & s < 0 \\
-\frac{x}{sx - s + 1}, & s > 0
-\end{cases}
-\quad \text{for } 0 \le x \le 1
+f(x, h) = \frac{x \cdot h}{(2h - 1)(x - 1) + h}
 ```
 
-The inverse function is obtained by negating the strength parameter `s`.
+The inverse function is obtained by replacing the shape parameter with `h'=1-h`.
 
 ---
 
@@ -153,13 +148,13 @@ export class GrooveChain implements Groove {
 ```
 ```ts
 // Example Implementation
-// Möbius-Ease Curve: https://www.desmos.com/calculator/u2jspkinut
-const meCurve = (x: number, s: number) => s < 0.0 ? (s * x + x) / (s * x + 1.0) : x / (s * x - s + 1.0)
-const s = 0.5 // creates a light shuffle
+// Möbius-Ease Curve: https://www.desmos.com/calculator/ht8cytaxsz
+export const moebiusEase = (x: unitValue, h: unitValue): unitValue => (x * h) / ((2.0 * h - 1.0) * (x - 1.0) + h)
+const h = 0.6 // creates a light shuffle
 const groove: GroovePattern = new GroovePattern({
     duration: (): ppqn => PPQN.SemiQuaver * 2,
-    fx: x => meCurve(x, s),
-    fy: y => meCurve(y, -s)
+    fx: x => moebiusEase(x, h),
+    fy: y => moebiusEase(y, 1.0 - h)
 } satisfies GroovePatternFunction)
 ```
 
