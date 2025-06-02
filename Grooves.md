@@ -53,7 +53,7 @@ This function was initially developed in [October 2010](https://web.archive.org/
 Let x in [0, 1] represent the normalized position within a pattern cycle (e.g., 8th notes), and let h be the strength of the groove.
 
 ```math
-f(x, h) = \frac{x \cdot h}{(2h - 1)(x - 1) + h}
+f(x, h) = \frac{hx}{(2h - 1)(x - 1) + h}
 ```
 
 The inverse function is obtained by replacing the shape parameter with `h'=1-h`.
@@ -95,6 +95,8 @@ Since each function in the chain is strictly monotonic, the composition remains 
 
 ```ts
 // Definitions
+export type unitValue = number // 0...1
+
 export const quantizeFloor = (value: number, interval: number): number => Math.floor(value / interval) * interval
 
 export interface Bijective<X, Y> {
