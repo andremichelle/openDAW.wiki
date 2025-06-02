@@ -5,9 +5,9 @@ We introduce a generalized model for groove manipulation in DAWs based on a time
 
 ### Audio Files
 
-* [No Groove (Identity)](https://github.com/andremichelle/openDAW/raw/main/wiki/no-groove.mp3)
-* [Shuffle Groove (Möbius function, eighth Note long)](https://github.com/andremichelle/openDAW/raw/main/wiki/shuffle-groove.mp3)
-* [Accelerate Groove (Möbius function, 4 bars long)](https://github.com/andremichelle/openDAW/raw/main/wiki/accelerate-groove.mp3)
+* [No Groove (Identity)](https://github.com/andremichelle/openDAW.wiki/raw/main/no-groove.mp3)
+* [Shuffle Groove (Möbius function, eighth Note long)](https://github.com/andremichelle/openDAW.wiki/raw/main/shuffle-groove.mp3)
+* [Accelerate Groove (Möbius function, 4 bars long)](https://github.com/andremichelle/openDAW.wiki/raw/main/accelerate-groove.mp3)
 
 ---
 
