@@ -20,7 +20,7 @@ We welcome focused, self-driven contributions in areas like:
 
 If you’re looking for a good starting point, visit:
 
-👉 **[Sample Pack Provider](Sample-Pack-Provider)** — Contribute a UI and runtime system to support remote audio sample packs.
+👉 **[Sample Pack Provider](Wanted:-Sample-Pack-Provider)** — Contribute a UI and runtime system to support remote audio sample packs.
 
 ---
 
