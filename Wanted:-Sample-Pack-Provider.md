@@ -81,9 +81,9 @@ export interface SampleEntry {
 
 - A clean UI in TSX under `/connect/samples/`  
 - Dynamic provider card layout (Dropbox, AWS, SFTP, etc.)  
-- Optional credential inputs per provider  
-- Drag & drop file handling  
-- JSON editor with schema validation  
+- Credential inputs per provider  
+- Drag & drop file handling, browse local files (OPFS) for upload
+- Catalogue editor with json schema validation  
 - Runtime agent loaders for both upload and usage
 
 ---
