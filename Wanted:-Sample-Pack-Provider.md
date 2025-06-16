@@ -6,6 +6,8 @@ This contribution idea covers both sides:
 - Making sample packs available to others
 - Using sample packs in your own projects
 
+![Possible Provider Selector UI](https://github.com/user-attachments/assets/5e622d8d-aaf6-43c1-a02c-7b7cf15246a0)
+
 ---
 
 ## Using Remote Sample Packs
