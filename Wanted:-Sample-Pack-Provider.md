@@ -1,4 +1,4 @@
-# 🎛️ Sample Pack Provider
+# Sample Pack Provider
 
 openDAW will support using and publishing sample packs hosted on external services like Dropbox, SFTP, AWS, or any generic HTTP server — all based on a simple shared JSON format.
 
@@ -8,7 +8,7 @@ This contribution idea covers both sides:
 
 ---
 
-## 🎧 Using Remote Sample Packs
+## Using Remote Sample Packs
 
 Users can:
 
@@ -29,7 +29,7 @@ Each provider (Dropbox, AWS, SFTP, etc.) has its own small agent module that:
 
 ---
 
-## 📤 Publishing Sample Packs
+## Publishing Sample Packs
 
 We want to build a user interface at:
 
@@ -46,7 +46,7 @@ This page should allow users to:
 
 ---
 
-## 📁 Sample Pack Format
+## Sample Pack Format
 
 Each sample pack is described by a JSON file named `opendaw.samples.json`.
 
@@ -75,7 +75,7 @@ export interface SampleEntry {
 ```
 ---
 
-## ✅ What Needs to Be Built
+## What Needs to Be Built
 
 - A clean UI in TSX under `/connect/samples/`  
 - Dynamic provider card layout (Dropbox, AWS, SFTP, etc.)  
