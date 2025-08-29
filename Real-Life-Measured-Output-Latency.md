@@ -6,3 +6,6 @@ Printed in the studio's footer. We are collecting stats to make recommendations 
 * MacBook Air Speakers: 29ms
 * External Headphones: 10ms
 * Bluetooth Sony WF-1000XM4: 229ms
+
+## Arch Linux -> Chromium
+* Pipewire -> ALSA -> Focusrite Scarlett 4i4 = 32ms
