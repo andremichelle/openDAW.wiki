@@ -9,3 +9,8 @@ Printed in the studio's footer. We are collecting stats to make recommendations 
 
 ## Arch Linux -> Chromium
 * Pipewire -> ALSA -> Focusrite Scarlett 4i4 = 32ms
+
+## Windows 11
+* Firefox -> Behringer UMC404HD -> 34.2 -39.2 ms
+* Chrome -> Behringer UMC404HD -> 42 ms! 
+* Edge -> Behringer UMC404HD -> 42 ms!
