@@ -1,1 +1,0 @@
-* [Sample Pack Provider](https://github.com/andremichelle/openDAW/wiki/Wanted:-Sample-Pack-Provider) — Contribute a UI and runtime system to support sample packs.
