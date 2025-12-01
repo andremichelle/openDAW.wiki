@@ -1,5 +1,3 @@
-# Technical Debt
-
 openDAW is in development since 2024. While we try to remove technical debt in time, there are a few features that need a rewrite or enhancements.
 
 ## LiveStreamBroadcaster & LiveStreamReceiver
