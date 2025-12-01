@@ -9,6 +9,7 @@ While working perfectly together in minimising engine to user-interface update d
 ## User Interface
 
 * Fix the font-sizes in all sass. All in "px". Pick max number of sizes and give them proper names
+* Remove em from sass. I think this was a mistake.
 * Form validation
 * Since we now have `onInit(element: TypedElement)` on all html elements, much of the ui code can be simplified
 * Simplify timeline grid to introduce collapsing and grouping
